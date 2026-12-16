@@ -1,7 +1,7 @@
 import { CheckCircle2, Download } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { type Brief, type Errors, formatBrief, validate } from "../brief";
-import { options } from "../services";
+import { libraryName, options, services } from "../services";
 import { Kicker } from "./Brand";
 import { Location } from "./Company";
 
@@ -28,6 +28,8 @@ const labels = {
 };
 type Props = { brief: Brief; update: (values: Brief) => void };
 export function Contact({ brief, update }: Props) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [submitted, setSubmitted] = useState(false);
   const [lastDraft, setLastDraft] = useState<Brief | null>(null);
   const [failed, setFailed] = useState(false);
@@ -57,6 +59,7 @@ export function Contact({ brief, update }: Props) {
   ) {
     const optional = key === "method" || (key === "phone" && brief.method !== "Phone");
     const attrs = {
+      disabled: !ready,
       id: key,
       name: key,
       required: !optional,
@@ -79,7 +82,11 @@ export function Contact({ brief, update }: Props) {
           <select {...attrs}>
             <option value="">{key === "service" ? "Select a service" : "No preference"}</option>
             {(key === "service" ? options : ["Email", "Phone"]).map((option) => (
-              <option key={option}>{option}</option>
+              <option key={option} value={option}>
+                {option === libraryName
+                  ? "AI Training Library"
+                  : (services.find((service) => service.title === option)?.label ?? option)}
+              </option>
             ))}
           </select>
         ) : control === "textarea" ? (
@@ -125,6 +132,7 @@ export function Contact({ brief, update }: Props) {
           aria-label="Prepare a project brief"
           data-reveal=""
         >
+          <noscript>Enable JavaScript to prepare and download your brief.</noscript>
           {field("organization", "text", "organization")}
           {field("contactName", "text", "name")}
           {field("email", "email", "email")}
@@ -134,10 +142,10 @@ export function Contact({ brief, update }: Props) {
           {field("details", "textarea")}
           <div className="form-actions">
             <p id="local">
-              Online enquiries aren’t connected yet. This downloads a file to your device. Nothing is
+              Save your brief to this device. Online enquiries aren’t available yet, so nothing will be
               sent.
             </p>
-            <button className="button primary" aria-describedby="local" type="submit">
+            <button className="button primary" aria-describedby="local" type="submit" disabled={!ready}>
               Download project brief <Download />
             </button>
             <div role="status" className="status">

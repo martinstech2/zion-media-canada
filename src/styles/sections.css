@@ -66,7 +66,7 @@
   color: white;
   border-color: var(--ink);
 }
-.selected .plus {
+.selected .plus svg {
   transform: rotate(45deg);
 }
 .expansion {
@@ -139,7 +139,7 @@
   transform: scale(1);
 }
 .service-photo img[src*="collaboration"] {
-  object-position: 47% 50%;
+  object-position: 54% 50%;
 }
 .service-photo img[src*="broadcast"] {
   object-position: 61% 50%;
@@ -395,5 +395,17 @@
   }
   .about .copy h2 {
     font-size: clamp(2.12rem, 8.65vw, 2.7rem);
+  }
+}
+
+@media (min-width: 881px) {
+  .service-photo {
+    max-height: 51vw;
+    margin-block: auto;
+  }
+}
+@media (max-width: 880px) {
+  .service-row:not(.selected) .expansion {
+    transition: none;
   }
 }

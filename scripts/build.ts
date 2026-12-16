@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { copyFile, readFile, writeFile } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { build } from "vite";
@@ -58,4 +58,15 @@ await Promise.all([
   writeFile("dist/404.html", missing),
 ]);
 
-if (preview) await writeFile("dist/viewports.html", await readFile("tests/viewports.html", "utf8"));
+// QA resources are isolated from the public site and never shipped to production.
+if (preview) {
+  const review = (await readFile("dist/index.html", "utf8")).replace(
+    "</body>",
+    '<script src="/review-axe.min.js"></script></body>',
+  );
+  await Promise.all([
+    copyFile("node_modules/axe-core/axe.min.js", "dist/review-axe.min.js"),
+    copyFile("tests/viewports.html", "dist/viewports.html"),
+    writeFile("dist/review.html", review),
+  ]);
+}

@@ -21,9 +21,9 @@ export function About() {
           <Kicker>About Zion Media</Kicker>
           <h2 id="about-title">Broadcast experience from India.</h2>
           <p>
-            Zion Media Canada brings a Calgary focus to the technology and production services proposed
-            here. The broadcast approach draws on the experience of Zion Media IT Services Private
-            Limited, incorporated in New Delhi, India, in 2016.
+            Zion Media Canada’s plans for Calgary draw on the broadcast engineering and live webcasting
+            experience of Zion Media IT Services Private Limited, incorporated in New Delhi, India, in
+            2016.
           </p>
           <p>
             The India team covers conferences, sports and public events with mobile outside broadcast

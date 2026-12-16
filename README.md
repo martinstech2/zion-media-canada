@@ -6,7 +6,7 @@ A pre-rendered React and TypeScript site for the proposed Calgary service offeri
 
 Use Node 24 or a compatible newer runtime. Install with `npm ci`, then run `npm run dev`. Run `npm run lint`, `npm test` and `npm run build`. Use `npm run preview` to check the resulting `dist` folder locally.
 
-The Vercel project is linked to `martinstech2/zion-media-canada`. Branch previews are noindex. A responsive test page at `/viewports.html` is included in preview builds only. It renders the site in a resizable frame. The main branch is reserved for production. No custom domain is assumed. Set `SITE_URL` to the verified HTTPS origin when connecting one, then rebuild to regenerate canonical, sharing and sitemap URLs.
+The Vercel project is linked to `martinstech2/zion-media-canada`. Branch previews are noindex. A responsive test page at `/viewports.html` is included in preview builds only. It renders a test copy of the site in a resizable frame, with on-demand axe-core accessibility checks. The public page never loads the audit library. The main branch is reserved for production. No custom domain is assumed. Set `SITE_URL` to the verified HTTPS origin when connecting one, then rebuild to regenerate canonical, sharing and sitemap URLs.
 
 ## Enquiries
 

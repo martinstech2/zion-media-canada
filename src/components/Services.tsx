@@ -29,7 +29,18 @@ export function Services({ active, pick, plan }: Props) {
                       type="button"
                       aria-expanded={open}
                       aria-controls={`${id}-panel`}
-                      onClick={() => pick(open ? -1 : i)}
+                      onClick={(event) => {
+                        const trigger = event.currentTarget;
+                        pick(open ? -1 : i);
+                        if (!open && matchMedia("(max-width:880px)").matches) {
+                          requestAnimationFrame(() => {
+                            const top = trigger.getBoundingClientRect().top;
+                            const offset = document.querySelector("header")?.offsetHeight ?? 0;
+                            if (top < offset || top > window.innerHeight * 0.45)
+                              trigger.scrollIntoView({ block: "start" });
+                          });
+                        }
+                      }}
                     >
                       <span className="num">0{i + 1}</span>
                       {title}
@@ -54,7 +65,7 @@ export function Services({ active, pick, plan }: Props) {
                           ))}
                         </ul>
                         <SectionLink to="contact" className="text-link" prepare={() => plan(title)}>
-                          Plan a{focus === "AI" || focus === "IT" ? "n" : ""} {focus} project{" "}
+                          {`Plan ${focus === "AI" || focus === "IT" ? "an" : "a"} ${focus} project`}
                           <ArrowUpRight />
                         </SectionLink>
                       </div>
@@ -77,7 +88,7 @@ function ServicePhoto({ image, alt }: { image: string; alt: string }) {
       height="900"
       src={`/media/${image}-660.webp`}
       srcSet={`/media/${image}-660.webp 660w, /media/${image}-1320.webp 1320w`}
-      sizes="(max-width: 880px) 91vw, 42vw"
+      sizes="(max-width: 880px) 91vw, 90vw"
       alt={alt}
     />
   );

@@ -54,6 +54,7 @@
   outline-offset: 1px;
 }
 .field select {
+  padding-inline: 0.72rem;
   cursor: pointer;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -205,5 +206,16 @@ footer nav a:hover,
   }
   .foot-bottom a {
     min-height: 44px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 760px), (min-width: 881px) and (max-width: 1090px) {
+  .field label {
+    min-height: 2.8em;
+    display: flex;
+    align-content: end;
+    align-items: end;
+    flex-wrap: wrap;
+    column-gap: 0.3rem;
   }
 }

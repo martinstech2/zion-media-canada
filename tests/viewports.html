@@ -10,8 +10,9 @@ button{background:#39433f;color:white;padding:7px;border:0;border-radius:6px;cur
 button[aria-pressed=true]{color:#08241e;background:#95f2c5}output{margin-left:auto}
 iframe{position:absolute;border:0;top:55px;left:50%;transform-origin:top center;transform:translateX(-50%) scale(var(--zoom,1));background:white}
 </style>
-<nav aria-label="Viewport size"><output></output></nav>
-<iframe title="Website under review" src="/" width="1440" height="900"></iframe>
+<nav aria-label="Viewport size"><button id="audit" type="button">Accessibility</button><output></output></nav>
+<dialog><form method="dialog"><button type="submit">Close</button></form><pre style="white-space:pre-wrap"></pre></dialog>
+<iframe title="Website under review" src="/review.html" width="1440" height="900"></iframe>
 <script>
 const frame=document.querySelector('iframe');
 const nav=document.querySelector('nav');
@@ -43,6 +44,19 @@ for(const [w,h] of [[320,640],[375,812],[390,844],[430,932],[768,1024],[1024,768
  });
  nav.insertBefore(btn,label);
 }
+const audit=document.querySelector('#audit');
+const dialog=document.querySelector('dialog');
+audit.addEventListener('click',async()=>{
+  audit.disabled=true;
+  try {
+   const report=await frame.contentWindow.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+   const summary=[`${frame.width}px — ${report.passes.length} checks passed, ${report.violations.length} violations, ${report.incomplete.length} need manual review`];
+   for(const item of report.violations)summary.push(item.id, ...item.nodes.slice(0,5).map(n=>`${n.target.join(' ')} ${n.failureSummary}`));
+   for(const item of report.incomplete)summary.push(`Review ${item.id} — ${item.nodes.map(n=>n.target.join(' ')).slice(0,8).join(', ')}`);
+   dialog.querySelector('pre').textContent=summary.join('\n');
+   dialog.showModal();
+  } finally {audit.disabled=false;}
+});
 const observer=new ResizeObserver(()=>{fit();measure()});
 observer.observe(nav);
 frame.addEventListener('load',()=>{

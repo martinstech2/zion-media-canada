@@ -37,7 +37,7 @@
 }
 .brand small {
   display: block;
-  font-size: 0.385em;
+  font-size: 0.403em;
   text-transform: uppercase;
   letter-spacing: 0.408em;
   line-height: 1;
@@ -237,8 +237,9 @@
   font-size: clamp(4.3rem, 5.82vw, 6.22rem);
   font-weight: 635;
   line-height: 1.045;
-  letter-spacing: -0.067em;
-  margin: 0.3em 0 0.32em -0.045em;
+  letter-spacing: -0.055em;
+  word-spacing: 0.045em;
+  margin: 0.34em 0 0.34em -0.045em;
 }
 .hero h1 span {
   display: block;
@@ -558,7 +559,7 @@
   }
   .shade {
     background:
-      linear-gradient(90deg, #041b16 30%, #041b16dc 45%, #041b1630 68%, transparent 85%),
+      linear-gradient(90deg, #041b16 30%, #041b16e6 45%, #041b163e 68%, transparent 85%),
       linear-gradient(#031611c9, transparent 32%, transparent 64%, #021511d5);
   }
   .actions {
@@ -624,7 +625,7 @@
     gap: 0.72rem;
   }
   .hero h1 {
-    font-size: clamp(2.05rem, 10.55vw, 4.25rem);
+    font-size: clamp(2.05rem, 11.05vw, 4.25rem);
     line-height: 1.07;
     margin: 0.46em 0 0.5em -0.04em;
   }
@@ -726,5 +727,18 @@
   }
   .strip a {
     font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 344px) {
+  .header .header-cta {
+    padding-inline: 0.75rem;
+    min-height: 44px;
+  }
+  .header .header-cta svg {
+    display: none;
+  }
+  .brand {
+    font-size: 1.04rem;
   }
 }
