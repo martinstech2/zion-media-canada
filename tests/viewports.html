@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Zion Media Canada • Responsive review</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{background:#272e2e;color:white;font:14px system-ui;margin:0;overflow:hidden}
+nav{display:flex;align-items:center;gap:8px;padding:8px;background:#0f1615;flex-wrap:wrap}
+button{background:#39433f;color:white;padding:7px;border:0;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{color:#08241e;background:#95f2c5}output{margin-left:auto}
+iframe{position:absolute;border:0;top:55px;left:50%;transform-origin:top center;transform:translateX(-50%) scale(var(--zoom,1));background:white}
+</style>
+<nav aria-label="Viewport size"><output></output></nav>
+<iframe title="Website under review" src="/" width="1440" height="900"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+const nav=document.querySelector('nav');
+const label=document.querySelector('output');
+function fit(){
+  const top=nav.offsetHeight+6;
+  frame.style.top=`${top}px`;
+  frame.style.setProperty('--zoom',Math.min((innerWidth-10)/frame.width,(innerHeight-top-4)/frame.height,1));
+}
+function measure(){
+ const doc=frame.contentDocument;
+ if(!doc?.body) return;
+ const {clientWidth,scrollWidth}=doc.documentElement;
+ const clipped=Array.from(doc.querySelectorAll('h1,h2,h3,button,a.button')).filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+2);
+ const issues=Array.from(doc.images).filter(i=>i.complete&&!i.naturalWidth);
+ const info=`Overflow ${scrollWidth-clientWidth}px · Clipped ${clipped.length} · Broken ${issues.length}`;
+ if(label.textContent!==info)label.textContent=info;
+}
+for(const [w,h] of [[320,640],[375,812],[390,844],[430,932],[768,1024],[1024,768],[1280,720],[1440,900],[1920,1080]]){
+ const btn=document.createElement('button');
+ btn.textContent=`${w}×${h}`;
+ btn.setAttribute('aria-pressed',String(w===1440));
+ btn.addEventListener('click',()=>{
+   nav.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
+   btn.setAttribute('aria-pressed','true');
+   frame.width=w;
+   frame.height=h;
+   fit();
+ });
+ nav.insertBefore(btn,label);
+}
+const observer=new ResizeObserver(()=>{fit();measure()});
+observer.observe(nav);
+frame.addEventListener('load',()=>{
+ if(!frame.contentDocument?.body)return;
+ observer.observe(frame.contentDocument.body);
+ frame.contentDocument.addEventListener('load',measure,true);
+ frame.contentDocument.addEventListener('transitionend',measure);
+ frame.contentDocument.fonts.ready.then(measure);
+});
+addEventListener('resize',fit);
+fit();
+</script>
+</html>

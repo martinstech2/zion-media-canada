@@ -1,0 +1,209 @@
+.contact .split {
+  align-items: start;
+}
+.contact h2 span {
+  color: var(--mint);
+}
+.contact .location {
+  display: flex;
+  align-items: start;
+  gap: 0.7rem;
+  border-top: 1px solid #edfff431;
+  padding-top: 1.8rem;
+  margin-top: 2rem;
+  font-size: 0.94rem;
+}
+.location svg {
+  margin-top: 3px;
+  color: var(--mint);
+}
+.contact form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.33rem 1.2rem;
+}
+.field {
+  min-width: 0;
+  scroll-margin-top: 1.2rem;
+}
+.field label {
+  display: block;
+  font-size: 0.89rem;
+  margin-bottom: 0.48rem;
+  font-weight: 675;
+  line-height: 1.4;
+}
+.field label span {
+  color: #b6cec1;
+  font-size: 0.78rem;
+  font-weight: 510;
+}
+.field :is(input, select, textarea) {
+  width: 100%;
+  border-radius: 11px;
+  background: #132f28;
+  border: 1px solid #78978a;
+  min-height: 51px;
+  padding: 0.77rem 0.95rem;
+  font-size: 1rem;
+  color: #f5fcf8;
+  scroll-margin-top: 2rem;
+}
+.field :is(input, select, textarea):focus {
+  outline: 2px solid var(--mint);
+  outline-offset: 1px;
+}
+.field select {
+  cursor: pointer;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.field textarea {
+  display: block;
+  resize: vertical;
+  min-height: 8rem;
+}
+.field textarea::placeholder {
+  color: #adbfba;
+}
+.field [aria-invalid="true"] {
+  border-color: #ffb598;
+}
+.error {
+  font-size: 0.82rem;
+  color: #ffc8ae;
+  margin-top: 0.4rem;
+}
+.details,
+.form-actions {
+  grid-column: 1 / -1;
+}
+.form-actions > p {
+  font-size: 0.87rem;
+  color: #c4d9ce;
+  line-height: 1.6;
+  max-width: 48ch;
+}
+.form-actions button {
+  margin-top: 1.2rem;
+}
+.status p {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.3rem;
+  font-size: 0.91rem;
+  overflow-wrap: anywhere;
+}
+.status p:not(.error) {
+  color: var(--mint);
+}
+footer.dark {
+  background: #041712;
+}
+.foot-top,
+.foot-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.foot-top {
+  padding-block: 4.5rem 3.8rem;
+  align-items: flex-start;
+}
+.foot-top p {
+  margin-top: 1.4rem;
+  color: #adcbc0;
+  max-width: 20rem;
+  font-size: 0.95rem;
+}
+.foot-top nav {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.foot-top nav h2 {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  font-weight: 730;
+  margin-bottom: 0.87rem;
+}
+.foot-top nav a,
+.foot-bottom {
+  font-size: 0.9rem;
+  color: #c8dad0;
+}
+.foot-top nav a {
+  padding-block: 0.43rem;
+}
+.foot-bottom {
+  padding: 1.75rem 0 2rem;
+  align-items: center;
+  border-top: 1px solid #d3ffed33;
+  font-size: 0.81rem;
+}
+.foot-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+footer nav a:hover,
+.foot-bottom a:hover {
+  color: var(--mint);
+}
+@media (max-width: 1150px) {
+  .contact .split {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 2.2rem;
+  }
+  .contact form {
+    gap: 1.2rem 0.9rem;
+  }
+}
+@media (max-width: 880px) {
+  .contact .split {
+    grid-template-columns: 1fr;
+  }
+  .contact .location {
+    margin-top: 1.35rem;
+    padding-top: 1.2rem;
+  }
+  .foot-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-block: 3.2rem 2rem;
+    gap: 2.6rem 1.1rem;
+  }
+  .foot-top > div {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    padding-right: 3.5rem;
+  }
+  .foot-top .circle {
+    grid-row: 1;
+    grid-column: 2;
+    margin-left: auto;
+  }
+  .foot-top nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.86rem;
+  }
+}
+@media (max-width: 600px) {
+  .contact form {
+    grid-template-columns: 1fr;
+  }
+  .form-actions button {
+    width: 100%;
+  }
+  .foot-bottom {
+    flex-direction: column;
+    gap: 0.85rem;
+    align-items: start;
+  }
+  .foot-bottom a {
+    min-height: 44px;
+  }
+}
