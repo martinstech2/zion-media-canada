@@ -3,6 +3,7 @@
   inset: 0 0 auto;
   z-index: 5;
   color: #fff;
+  background-color: #041b16a3;
   transition:
     background-color 0.36s,
     box-shadow 0.36s,
@@ -186,7 +187,7 @@
       rgba(4, 27, 22, 0.02) 92%,
       rgba(4, 27, 22, 0.14)
     ),
-    linear-gradient(180deg, #031611cf, transparent 31%, transparent 64%, #021511cc);
+    linear-gradient(180deg, #031611cf, transparent 31%, transparent 64%, #021511e0);
 }
 .viewfinder {
   position: absolute;
@@ -615,7 +616,14 @@
     object-position: 47% 58%;
   }
   .shade {
-    background: linear-gradient(0deg, #02130ff2, transparent 15%, transparent 30%, #041b16 50%);
+    background: linear-gradient(
+      0deg,
+      #02130ff5,
+      #02130fb5 6%,
+      transparent 17%,
+      transparent 30%,
+      #041b16 50%
+    );
   }
   .viewfinder {
     display: none;
